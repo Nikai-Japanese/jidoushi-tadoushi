@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自動詞・他動詞 対比表＆セルフテスト（N5〜N1）</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f766e'/><text x='50' y='72' font-size='64' font-weight='bold' text-anchor='middle' fill='white' font-family='sans-serif'>自</text></svg>">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --intrans-bg: #eff6ff;
+      --intrans-accent: #1d4ed8;
+      --trans-bg: #fef2f2;
+      --trans-accent: #b91c1c;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --accent-soft: #f0fdfa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #f3f4f6;
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 24px auto 60px;
+      padding: 0 16px;
+      display: grid;
+      gap: 28px;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .hint-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .filter-btn.active,
+    .level-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .level-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #3730a3;
+      margin-bottom: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: #fafafa;
+      font-weight: 600;
+    }
+
+    .badge-intrans {
+      display: inline-block;
+      background: var(--intrans-bg);
+      color: var(--intrans-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .badge-trans {
+      display: inline-block;
+      background: var(--trans-bg);
+      color: var(--trans-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .verb-main {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .example {
+      font-size: 0.9rem;
+      color: #374151;
+      margin-top: 4px;
+    }
+
+    .pattern-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f3f4f6;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* ふりがな制御 */
+    body.hide-furigana rt {
+      visibility: hidden;
+    }
+
+    /* セルフテストエリア */
+    .quiz-box {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .question-prompt {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin: 8px 0 6px;
+    }
+
+    .situation {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .answer-panel {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      display: none;
+    }
+
+    .answer-panel.show {
+      display: block;
+    }
+
+    .answer-headline {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.15rem;
+      }
+      .question-prompt {
+        font-size: 1.08rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>自動詞・他動詞 対比表＆セルフテスト</h1>
+        <p class="subtitle">N5からN1までレベルを選んで、対比表と自習テストを切り替えます</p>
+      </div>
+      <div class="controls">
+        <button id="toggleFuriganaBtn" type="button">ふりがな：表示中</button>
+        <a href="#quiz-section" style="text-decoration:none;">
+          <button class="primary" type="button">テストへ移動</button>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 対比表セクション -->
+    <section class="card" id="table-section">
+      <div class="section-head">
+        <h2>1. 自動詞・他動詞 対比表</h2>
+        <span class="hint-note">自動詞＝自然・状態変化（〜が） / 他動詞＝働きかけ（〜を）</span>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="filter-row" id="levelFilterRow">
+          <span class="filter-label">レベル：</span>
+          <button class="level-btn active" data-level="N5" type="button">N5</button>
+          <button class="level-btn" data-level="N4" type="button">N4</button>
+          <button class="level-btn" data-level="N3" type="button">N3</button>
+          <button class="level-btn" data-level="N2" type="button">N2</button>
+          <button class="level-btn" data-level="N1" type="button">N1</button>
+          <button class="level-btn" data-level="all" type="button">すべて</button>
+        </div>
+
+        <div class="filter-row" id="patternFilterRow">
+          <span class="filter-label">形：</span>
+          <button class="filter-btn active" data-pattern="all" type="button">すべて</button>
+          <button class="filter-btn" data-pattern="aru-eru" type="button">〜ある／〜える 系</button>
+          <button class="filter-btn" data-pattern="other" type="button">その他のペア</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 16%;">レベル・意味</th>
+              <th style="width: 34%;">自動詞（〜が）</th>
+              <th style="width: 34%;">他動詞（〜を）</th>
+              <th style="width: 16%;">形のヒント</th>
+            </tr>
+          </thead>
+          <tbody id="verbTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- セルフテストセクション -->
+    <section class="card" id="quiz-section">
+      <div class="section-head">
+        <h2>2. セルフテスト（「これは何でしょう？ → これです」）</h2>
+        <span class="hint-note" id="quizLevelNote">現在の対象：N5</span>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-meta">
+          <span id="quizCounter">問題 1 / 2</span>
+          <span id="quizTypeLabel">助詞＆動詞えらび</span>
+        </div>
+
+        <div class="question-prompt" id="quizQuestion">これは何でしょう？</div>
+        <div class="situation" id="quizSituation"></div>
+
+        <div class="quiz-actions">
+          <button class="primary" id="revealAnswerBtn" type="button">これです（答えを見る）</button>
+          <button id="nextQuestionBtn" type="button">次の問題へ</button>
+          <button id="randomQuestionBtn" type="button">ランダムに出題</button>
+        </div>
+
+        <div class="answer-panel" id="answerPanel">
+          <div class="answer-headline" id="quizAnswer"></div>
+          <div id="quizExplanation"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const verbPairs = [
+      // N5
+      {
+        level: "N5",
+        meaning: "開く／開ける",
+        pattern: "aru-eru",
+        patternLabel: "自：〜ある / 他：〜える",
+        intransVerb: "<ruby>開<rt>あ</rt></ruby>く",
+        intransExample: "ドアが<ruby>開<rt>あ</rt></ruby>きます。",
+        transVerb: "<ruby>開<rt>あ</rt></ruby>ける",
+        transExample: "ドアを<ruby>開<rt>あ</rt></ruby>けます。"
+      },
+      {
+        level: "N5",
+        meaning: "閉まる／閉める",
+        pattern: "aru-eru",
+        patternLabel: "自：〜まる / 他：〜める",
+        intransVerb: "<ruby>閉<rt>し</rt></ruby>まる",
+        intransExample: "<ruby>窓<rt>まど</rt></ruby>が<ruby>閉<rt>し</rt></ruby>まりました。",
+        transVerb: "<ruby>閉<rt>し</rt></ruby>める",
+        transExample: "<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めました。"
+      },
+      {
+        level: "N5",
+        meaning: "つく／つける",
+        pattern: "other",
+        patternLabel: "自：基本形 / 他：〜ける",
+        intransVerb: "つく",
+        intransExample: "<ruby>電気<rt>でんき</rt></ruby>がついています。",
+        transVerb: "つける",
+        transExample: "<ruby>電気<rt>でんき</rt></ruby>をつけます。"
+      },
+      // N4
+      {
+        level: "N4",
+        meaning: "消える／消す",
+        pattern: "other",
+        patternLabel: "自：〜える / 他：〜す",
+        intransVerb: "<ruby>消<rt>き</rt></ruby>える",
+        intransExample: "エアコンが<ruby>消<rt>き</rt></ruby>えました。",
+        transVerb: "<ruby>消<rt>け</rt></ruby>す",
+        transExample: "エアコンを<ruby>消<rt>け</rt></ruby>します。"
+      },
+      {
+        level: "N4",
+        meaning: "壊れる／壊す",
+        pattern: "other",
+        patternLabel: "自：〜れる / 他：〜す",
+        intransVerb: "<ruby>壊<rt>こわ</rt></ruby>れる",
+        intransExample: "スマホが<ruby>壊<rt>こわ</rt></ruby>れました。",
+        transVerb: "<ruby>壊<rt>こわ</rt></ruby>す",
+        transExample: "スマホを<ruby>壊<rt>こわ</rt></ruby>してしまいました。"
+      },
+      {
+        level: "N4",
+        meaning: "始まる／始める",
+        pattern: "aru-eru",
+        patternLabel: "自：〜まる / 他：〜める",
+        intransVerb: "<ruby>始<rt>はじ</rt></ruby>まる",
+        intransExample: "<ruby>授業<rt>じゅぎょう</rt></ruby>が9<ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まります。",
+        transVerb: "<ruby>始<rt>はじ</rt></ruby>める",
+        transExample: "<ruby>先生<rt>せんせい</rt></ruby>が<ruby>授業<rt>じゅぎょう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めます。"
+      },
+      // N3
+      {
+        level: "N3",
+        meaning: "変わる／変える",
+        pattern: "aru-eru",
+        patternLabel: "自：〜ある / 他：〜える",
+        intransVerb: "<ruby>変<rt>か</rt></ruby>わる",
+        intransExample: "<ruby>予定<rt>よてい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わりました。",
+        transVerb: "<ruby>変<rt>か</rt></ruby>える",
+        transExample: "<ruby>予定<rt>よてい</rt></ruby>を<ruby>変<rt>か</rt></ruby>えました。"
+      },
+      {
+        level: "N3",
+        meaning: "集まる／集める",
+        pattern: "aru-eru",
+        patternLabel: "自：〜まる / 他：〜める",
+        intransVerb: "<ruby>集<rt>あつ</rt></ruby>まる",
+        intransExample: "<ruby>駅<rt>えき</rt></ruby>に<ruby>人<rt>ひと</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まります。",
+        transVerb: "<ruby>集<rt>あつ</rt></ruby>める",
+        transExample: "<ruby>資料<rt>しりょう</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めます。"
+      },
+      // N2
+      {
+        level: "N2",
+        meaning: "広がる／広げる",
+        pattern: "aru-eru",
+        patternLabel: "自：〜ある / 他：〜える",
+        intransVerb: "<ruby>広<rt>ひろ</rt></ruby>がる",
+        intransExample: "<ruby>話題<rt>わだい</rt></ruby>がSNSで<ruby>広<rt>ひろ</rt></ruby>がった。",
+        transVerb: "<ruby>広<rt>ひろ</rt></ruby>げる",
+        transExample: "<ruby>地図<rt>ちず</rt></ruby>をテーブルに<ruby>広<rt>ひろ</rt></ruby>げた。"
+      },
+      {
+        level: "N2",
+        meaning: "高まる／高める",
+        pattern: "aru-eru",
+        patternLabel: "自：〜まる / 他：〜める",
+        intransVerb: "<ruby>高<rt>たか</rt></ruby>まる",
+        intransExample: "<ruby>関心<rt>かんしん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>まっている。",
+        transVerb: "<ruby>高<rt>たか</rt></ruby>める",
+        transExample: "<ruby>意識<rt>いしき</rt></ruby>を<ruby>高<rt>たか</rt></ruby>める。"
+      },
+      // N1
+      {
+        level: "N1",
+        meaning: "深まる／深める",
+        pattern: "aru-eru",
+        patternLabel: "自：〜まる / 他：〜める",
+        intransVerb: "<ruby>深<rt>ふか</rt></ruby>まる",
+        intransExample: "<ruby>相互理解<rt>そうごりかい</rt></ruby>が<ruby>深<rt>ふか</rt></ruby>まった。",
+        transVerb: "<ruby>深<rt>ふか</rt></ruby>める",
+        transExample: "<ruby>見識<rt>けんしき</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>める。"
+      },
+      {
+        level: "N1",
+        meaning: "覆る／覆す",
+        pattern: "other",
+        patternLabel: "自：〜える / 他：〜す",
+        intransVerb: "<ruby>覆<rt>くつがえ</rt></ruby>る",
+        intransExample: "<ruby>常識<rt>じょうしき</rt></ruby>が<ruby>覆<rt>くつがえ</rt></ruby>った。",
+        transVerb: "<ruby>覆<rt>くつがえ</rt></ruby>す",
+        transExample: "<ruby>定説<rt>ていせつ</rt></ruby>を<ruby>覆<rt>くつがえ</rt></ruby>す。"
+      }
+    ];
+
+    const quizItems = [
+      // N5
+      {
+        level: "N5",
+        type: "助詞＆動詞えらび",
+        question: "「これは何でしょう？ → 風で 窓＿＿ ＿＿＿＿ました。」",
+        situation: "状況：誰もさわっていないのに、自然に窓が閉まった。",
+        answer: "これです：窓が閉まりました（自動詞）",
+        explanation: "自然に閉まった状態を表すので、自動詞「閉まる」と助詞「が」を使います。"
+      },
+      {
+        level: "N5",
+        type: "助詞＆動詞えらび",
+        question: "「これは何でしょう？ → 寒いから 窓＿＿ ＿＿＿＿ました。」",
+        situation: "状況：あなたが手で動かして窓を閉めた。",
+        answer: "これです：窓を閉めました（他動詞）",
+        explanation: "窓に働きかけて閉めたので、他動詞「閉める」と助詞「を」を使います。"
+      },
+      // N4
+      {
+        level: "N4",
+        type: "ペア変換チャレンジ",
+        question: "「これは何でしょう？ → 『パソコンが壊れました』を他動詞の文にすると？」",
+        situation: "状況：誰かが落として壊した文に変えてみよう。",
+        answer: "これです：パソコンを壊しました（他動詞）",
+        explanation: "自動詞「壊れる（〜が）」を他動詞「壊す（〜を）」に変えます。"
+      },
+      {
+        level: "N4",
+        type: "状況判断テスト",
+        question: "「これは何でしょう？ → 授業が 9時に ＿＿＿＿ます。」",
+        situation: "状況：時間になって授業がスタートする。",
+        answer: "これです：始まります（自動詞）",
+        explanation: "主語が「授業が」なので、自動詞「始まる」を使います。"
+      },
+      // N3
+      {
+        level: "N3",
+        type: "助詞＆動詞えらび",
+        question: "「これは何でしょう？ → 急に 予定＿＿ ＿＿＿＿ました。」",
+        situation: "状況：自分が予定を別の日に変更した。",
+        answer: "これです：予定を変えました（他動詞）",
+        explanation: "予定を変更する働きかけなので、他動詞「変える」と助詞「を」を使います。"
+      },
+      {
+        level: "N3",
+        type: "状況判断テスト",
+        question: "「これは何でしょう？ → 公園に たくさんの 人＿＿ ＿＿＿＿ました。」",
+        situation: "状況：人々が自然と一か所に集まってきた。",
+        answer: "これです：人が集まりました（自動詞）",
+        explanation: "人が集まる状態を表すので、自動詞「集まる」と助詞「が」を使います。"
+      },
+      // N2
+      {
+        level: "N2",
+        type: "助詞＆動詞えらび",
+        question: "「これは何でしょう？ → 机の上に 地図＿＿ ＿＿＿＿た。」",
+        situation: "状況：折りたたんでいた地図を広げた。",
+        answer: "これです：地図を広げた（他動詞）",
+        explanation: "地図を広げる動作なので、他動詞「広げる」と助詞「を」を使います。"
+      },
+      {
+        level: "N2",
+        type: "ペア変換チャレンジ",
+        question: "「これは何でしょう？ → 『関心を深める』を自動詞の表現にすると？」",
+        situation: "状況：関心や理解が自然と大きくなった表現に変えてみよう。",
+        answer: "これです：関心が高まる（自動詞）",
+        explanation: "他動詞「高める（〜を）」に対して、自動詞「高まる（〜が）」を使います。"
+      },
+      // N1
+      {
+        level: "N1",
+        type: "状況判断テスト",
+        question: "「これは何でしょう？ → 長年の 常識＿＿ ＿＿＿＿た。」",
+        situation: "状況：新しい発見によって、これまでの常識がひっくり返った。",
+        answer: "これです：常識が覆った（自動詞）",
+        explanation: "常識がひっくり返る現象を表す自動詞「覆る（くつがえる）」と助詞「が」を使います。"
+      },
+      {
+        level: "N1",
+        type: "助詞＆動詞えらび",
+        question: "「これは何でしょう？ → 読書を通して 自分の 見識＿＿ ＿＿＿＿たい。」",
+        situation: "状況：自分の見識をさらに深くする意思を表す。",
+        answer: "これです：見識を深めたい（他動詞）",
+        explanation: "見識をより深くする働きかけなので、他動詞「深める」と助詞「を」を使います。"
+      }
+    ];
+
+    const verbTableBody = document.getElementById("verbTableBody");
+    const levelButtons = document.querySelectorAll(".level-btn");
+    const patternButtons = document.querySelectorAll(".filter-btn");
+    const toggleFuriganaBtn = document.getElementById("toggleFuriganaBtn");
+
+    let currentLevel = "N5";
+    let currentFilter = "all";
+    let furiganaVisible = true;
+
+    // セルフテスト要素
+    const quizLevelNote = document.getElementById("quizLevelNote");
+    const quizCounter = document.getElementById("quizCounter");
+    const quizTypeLabel = document.getElementById("quizTypeLabel");
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizSituation = document.getElementById("quizSituation");
+    const answerPanel = document.getElementById("answerPanel");
+    const quizAnswer = document.getElementById("quizAnswer");
+    const quizExplanation = document.getElementById("quizExplanation");
+    const revealAnswerBtn = document.getElementById("revealAnswerBtn");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+    const randomQuestionBtn = document.getElementById("randomQuestionBtn");
+
+    let activeQuizList = [];
+    let currentQuizIndex = 0;
+
+    function renderTable() {
+      const filtered = verbPairs.filter(item => {
+        const matchLevel = currentLevel === "all" ? true : item.level === currentLevel;
+        const matchPattern = currentFilter === "all" ? true : item.pattern === currentFilter;
+        return matchLevel && matchPattern;
+      });
+
+      if (filtered.length === 0) {
+        verbTableBody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; color:#6b7280; padding:24px;">
+              この条件に合うペアはありません。別のレベルや形を選んでみてください。
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      verbTableBody.innerHTML = filtered.map(item => `
+        <tr>
+          <td>
+            <span class="level-badge">${item.level}</span><br>
+            <strong>${item.meaning}</strong>
+          </td>
+          <td>
+            <span class="badge-intrans">自動詞</span>
+            <div class="verb-main">${item.intransVerb}</div>
+            <div class="example">${item.intransExample}</div>
+          </td>
+          <td>
+            <span class="badge-trans">他動詞</span>
+            <div class="verb-main">${item.transVerb}</div>
+            <div class="example">${item.transExample}</div>
+          </td>
+          <td><span class="pattern-tag">${item.patternLabel}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function syncQuizWithLevel() {
+      activeQuizList = currentLevel === "all"
+        ? [...quizItems]
+        : quizItems.filter(q => q.level === currentLevel);
+
+      if (activeQuizList.length === 0) {
+        activeQuizList = [...quizItems];
+      }
+
+      currentQuizIndex = 0;
+      quizLevelNote.textContent = `現在の対象：${currentLevel === "all" ? "全レベル（N5〜N1）" : currentLevel}`;
+      renderQuiz(currentQuizIndex);
+    }
+
+    function renderQuiz(index) {
+      const q = activeQuizList[index];
+      quizCounter.textContent = `問題 ${index + 1} / ${activeQuizList.length}`;
+      quizTypeLabel.textContent = `${q.level} ・ ${q.type}`;
+      quizQuestion.textContent = q.question;
+      quizSituation.textContent = q.situation;
+      quizAnswer.textContent = q.answer;
+      quizExplanation.textContent = q.explanation;
+      answerPanel.classList.remove("show");
+      revealAnswerBtn.textContent = "これです（答えを見る）";
+    }
+
+    levelButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        levelButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLevel = btn.dataset.level;
+        renderTable();
+        syncQuizWithLevel();
+      });
+    });
+
+    patternButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        patternButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.pattern;
+        renderTable();
+      });
+    });
+
+    toggleFuriganaBtn.addEventListener("click", () => {
+      furiganaVisible = !furiganaVisible;
+      document.body.classList.toggle("hide-furigana", !furiganaVisible);
+      toggleFuriganaBtn.textContent = furiganaVisible ? "ふりがな：表示中" : "ふりがな：非表示";
+    });
+
+    revealAnswerBtn.addEventListener("click", () => {
+      const isShown = answerPanel.classList.toggle("show");
+      revealAnswerBtn.textContent = isShown ? "答えをかくす" : "これです（答えを見る）";
+    });
+
+    nextQuestionBtn.addEventListener("click", () => {
+      currentQuizIndex = (currentQuizIndex + 1) % activeQuizList.length;
+      renderQuiz(currentQuizIndex);
+    });
+
+    randomQuestionBtn.addEventListener("click", () => {
+      if (activeQuizList.length <= 1) return;
+      let nextIdx = currentQuizIndex;
+      while (nextIdx === currentQuizIndex) {
+        nextIdx = Math.floor(Math.random() * activeQuizList.length);
+      }
+      currentQuizIndex = nextIdx;
+      renderQuiz(currentQuizIndex);
+    });
+
+    renderTable();
+    syncQuizWithLevel();
+  </script>
+</body>
+</html>
