@@ -357,10 +357,10 @@
       document.documentElement.style.fontSize=`${currentRootFontSize}px`;
       fontSizeValue.textContent=`${Math.round((currentRootFontSize/16)*100)}%`;
       fontDecreaseBtn.disabled=currentRootFontSize<=14;
-      fontIncreaseBtn.disabled=currentRootFontSize>=22;
+      fontIncreaseBtn.disabled=currentRootFontSize>=32;
     }
     fontDecreaseBtn.addEventListener("click",()=>{currentRootFontSize=Math.max(14,currentRootFontSize-1);updateFontSize();});
-    fontIncreaseBtn.addEventListener("click",()=>{currentRootFontSize=Math.min(22,currentRootFontSize+1);updateFontSize();});
+    fontIncreaseBtn.addEventListener("click",()=>{currentRootFontSize=Math.min(32,currentRootFontSize+1);updateFontSize();});
     updateFontSize();applyLangMode(langModeSelect.value);renderTopicHeaderAndRules();renderTable();syncQuiz();
   </script>
 </body>
